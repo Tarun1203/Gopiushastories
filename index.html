@@ -141,13 +141,17 @@
     pointer-events:none;
   }
   .stage-panel::after{
-    content:'';
-    position:absolute;left:50%;top:50%;
-    width:22px;height:22px;
-    transform:translate(-50%,-50%) rotate(45deg);
-    border:1px solid var(--gold-light);
-    background:rgba(198,154,66,.08);
+    display:none;
   }
+  .gopuram-icon{
+    position:absolute;top:50%;
+    width:32px;height:96px;
+    transform:translateY(-50%);
+    opacity:.9;
+    pointer-events:none;
+  }
+  .stage-panel.left .gopuram-icon{right:9%;}
+  .stage-panel.right .gopuram-icon{left:9%;}
   .stage-panel.left{
     left:0;
     border-right:1px solid rgba(198,154,66,.45);
@@ -216,6 +220,16 @@
     z-index:0;
   }
 
+  .toran{
+    position:relative;
+    z-index:1;
+    display:block;
+    width:100%;
+    height:34px;
+    margin-bottom:2.5vh;
+    opacity:.9;
+  }
+
   .hero-photos{
     position:relative;
     z-index:1;
@@ -277,6 +291,12 @@
     font-size:3.4rem;
     color:var(--gold-pale);
     opacity:.85;
+  }
+  .photo-inner img{
+    width:100%;height:100%;
+    object-fit:cover;
+    object-position:center 18%;
+    display:block;
   }
 
   .photo-caption{
@@ -452,6 +472,18 @@
   }
   .gold-line-draw.in{stroke-dashoffset:0;}
 
+  .kolam-divider{
+    display:block;
+    width:132px;
+    height:24px;
+    margin:14px auto 4px;
+  }
+  .kolam-divider circle{
+    opacity:0;
+    transition:opacity .5s ease;
+  }
+  .kolam-divider.in circle{opacity:1;transition-delay:1.6s;}
+
   /* ---------- generic section shell ---------- */
   .section{
     padding:14vh 7vw;
@@ -598,6 +630,12 @@
     display:flex;align-items:center;justify-content:center;
     overflow:hidden;
   }
+  .g-item .corner{width:11px;height:11px;}
+  .g-item img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+  }
   .g-item span{
     font-family:var(--serif-name);
     font-style:italic;
@@ -667,6 +705,23 @@
     border:1px solid rgba(198,154,66,.4);
     pointer-events:none;
   }
+  .corner{
+    position:absolute;
+    width:16px;height:16px;
+    border:1px solid var(--gold-light);
+    pointer-events:none;
+  }
+  .corner.tl{top:8px;left:8px;border-right:none;border-bottom:none;}
+  .corner.tr{top:8px;right:8px;border-left:none;border-bottom:none;}
+  .corner.bl{bottom:8px;left:8px;border-right:none;border-top:none;}
+  .corner.br{bottom:8px;right:8px;border-left:none;border-top:none;}
+
+  .feather-icon{
+    width:38px;height:58px;
+    margin:0 auto 16px;
+    display:block;
+    opacity:.9;
+  }
   .closing-frame .msg1{
     font-family:var(--serif-name);
     font-style:italic;
@@ -724,10 +779,61 @@
     outline:2px solid var(--gold);
     outline-offset:3px;
   }
+
+  /* ---------- music toggle ---------- */
+  .music-toggle{
+    position:fixed;
+    right:18px;bottom:18px;
+    z-index:50;
+    width:48px;height:48px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,var(--forest),var(--forest-deep));
+    border:1px solid var(--gold);
+    box-shadow:0 8px 22px rgba(8,26,18,.35);
+    transition:transform .3s var(--ease-out);
+  }
+  .music-toggle:hover{transform:scale(1.07);}
+  .music-toggle .mt-icon{
+    width:17px;height:17px;
+    fill:var(--gold-pale);
+  }
+  .music-toggle .mt-bars{
+    display:none;
+    gap:3px;
+    align-items:flex-end;
+    height:15px;
+  }
+  .music-toggle .mt-bars span{
+    width:3px;
+    background:var(--gold-pale);
+    border-radius:1px;
+    animation:eq 1s ease-in-out infinite;
+  }
+  .music-toggle .mt-bars span:nth-child(1){height:6px;animation-delay:0s;}
+  .music-toggle .mt-bars span:nth-child(2){height:15px;animation-delay:.2s;}
+  .music-toggle .mt-bars span:nth-child(3){height:9px;animation-delay:.4s;}
+  @keyframes eq{
+    0%,100%{transform:scaleY(.4);}
+    50%{transform:scaleY(1);}
+  }
+  .music-toggle.playing .mt-icon{display:none;}
+  .music-toggle.playing .mt-bars{display:flex;}
+
+  @media (prefers-reduced-motion:reduce){
+    .music-toggle .mt-bars span{animation:none;}
+  }
 </style>
 </head>
 <body class="locked">
 
+<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play background music">
+  <svg class="mt-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 18.5Zm12-2a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 21 16.5ZM9 18.5V5l12-2v13.5" fill="none" stroke="var(--gold-pale)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+  <span class="mt-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+</button>
+<audio id="bgMusic" src="assets/audio/background-music.mp3" loop preload="none"></audio>
 <!-- ================= MAIN SITE ================= -->
 <main class="site" id="site">
 
@@ -738,12 +844,24 @@
       <path d="M60 300 Q60 110 250 90 Q450 65 650 90 Q840 110 840 300" stroke="#C69A42" stroke-width="1"/>
     </svg>
 
+    <svg class="toran" viewBox="0 0 400 46" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <pattern id="toranUnit" width="40" height="46" patternUnits="userSpaceOnUse">
+          <line x1="20" y1="0" x2="20" y2="10" stroke="#A77A24" stroke-width="1"/>
+          <path d="M20 10 Q10 24 20 38 Q30 24 20 10 Z" fill="rgba(198,154,66,.16)" stroke="#C69A42" stroke-width="1"/>
+          <circle cx="20" cy="40" r="1.6" fill="#E4C888"/>
+        </pattern>
+      </defs>
+      <line x1="0" y1="1" x2="400" y2="1" stroke="#A77A24" stroke-width="1.2"/>
+      <rect x="0" y="0" width="400" height="46" fill="url(#toranUnit)"/>
+    </svg>
+
     <div class="hero-photos">
       <div class="photo-col">
         <div class="photo-slot bride">
           <div class="photo-frame">
             <div class="photo-inner">
-              <span class="initial">U</span>
+              <img src="assets/photos/usha.jpg" alt="Usha, the bride">
             </div>
           </div>
         </div>
@@ -759,7 +877,7 @@
         <div class="photo-slot groom">
           <div class="photo-frame">
             <div class="photo-inner">
-              <span class="initial">G</span>
+              <img src="assets/photos/gopinath.jpg" alt="Gopinath, the groom">
             </div>
           </div>
         </div>
@@ -792,14 +910,42 @@
       <div class="stage-glow"></div>
     </div>
     <div class="dust" id="dust"></div>
-    <div class="stage-panel left" id="panelLeft"></div>
-    <div class="stage-panel right" id="panelRight"></div>
+    <div class="stage-panel left" id="panelLeft">
+      <svg class="gopuram-icon" viewBox="0 0 40 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="94" width="34" height="18" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <rect x="6" y="80" width="28" height="14" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <rect x="9" y="66" width="22" height="14" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <rect x="12" y="52" width="16" height="14" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <rect x="15" y="40" width="10" height="12" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <polygon points="20,8 27,40 13,40" fill="rgba(198,154,66,.18)" stroke="#C69A42" stroke-width="1"/>
+        <circle cx="20" cy="6" r="2.6" fill="#E4C888"/>
+      </svg>
+    </div>
+    <div class="stage-panel right" id="panelRight">
+      <svg class="gopuram-icon" viewBox="0 0 40 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="94" width="34" height="18" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <rect x="6" y="80" width="28" height="14" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <rect x="9" y="66" width="22" height="14" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <rect x="12" y="52" width="16" height="14" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <rect x="15" y="40" width="10" height="12" fill="rgba(198,154,66,.14)" stroke="#C69A42" stroke-width="1"/>
+        <polygon points="20,8 27,40 13,40" fill="rgba(198,154,66,.18)" stroke="#C69A42" stroke-width="1"/>
+        <circle cx="20" cy="6" r="2.6" fill="#E4C888"/>
+      </svg>
+    </div>
   </section>
 
   <!-- 01 BEGINNING -->
   <section class="section sec-beginning">
     <div class="section-label reveal">
       <div class="eyebrow">01 — A Beautiful Beginning</div>
+      <svg class="kolam-divider reveal" viewBox="0 0 140 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="gold-line-draw" d="M4 12 C4 4,20 4,20 12 C20 20,36 20,36 12 C36 4,52 4,52 12 C52 20,68 20,68 12 C68 4,84 4,84 12 C84 20,100 20,100 12 C100 4,116 4,116 12 C116 20,132 20,132 12" fill="none" stroke="#A77A24" stroke-width="1.1"/>
+        <circle cx="4" cy="12" r="2" fill="#C69A42"/><circle cx="20" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="36" cy="12" r="2" fill="#C69A42"/><circle cx="52" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="68" cy="12" r="2" fill="#C69A42"/><circle cx="84" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="100" cy="12" r="2" fill="#C69A42"/><circle cx="116" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="132" cy="12" r="2" fill="#C69A42"/>
+      </svg>
     </div>
     <h2 class="section-title reveal reveal-delay-1">Two hearts, one promise</h2>
     <p class="section-copy reveal reveal-delay-2">
@@ -807,13 +953,20 @@
       the journey toward a lifetime together. We would be honoured to have
       you share in this sacred beginning, as two families become one.
     </p>
-    <div class="rule center reveal reveal-delay-3" style="margin-top:34px;"></div>
   </section>
 
   <!-- 02 CELEBRATION -->
   <section class="section sec-celebration">
     <div class="section-label reveal">
       <div class="eyebrow">02 — The Celebration</div>
+      <svg class="kolam-divider reveal" viewBox="0 0 140 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="gold-line-draw" d="M4 12 C4 4,20 4,20 12 C20 20,36 20,36 12 C36 4,52 4,52 12 C52 20,68 20,68 12 C68 4,84 4,84 12 C84 20,100 20,100 12 C100 4,116 4,116 12 C116 20,132 20,132 12" fill="none" stroke="#A77A24" stroke-width="1.1"/>
+        <circle cx="4" cy="12" r="2" fill="#C69A42"/><circle cx="20" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="36" cy="12" r="2" fill="#C69A42"/><circle cx="52" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="68" cy="12" r="2" fill="#C69A42"/><circle cx="84" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="100" cy="12" r="2" fill="#C69A42"/><circle cx="116" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="132" cy="12" r="2" fill="#C69A42"/>
+      </svg>
     </div>
     <div class="date-card reveal reveal-delay-1">
       <div class="dd">13</div>
@@ -833,15 +986,23 @@
   <section class="section sec-moments">
     <div class="section-label reveal">
       <div class="eyebrow">03 — Our Moments</div>
+      <svg class="kolam-divider reveal" viewBox="0 0 140 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="gold-line-draw" d="M4 12 C4 4,20 4,20 12 C20 20,36 20,36 12 C36 4,52 4,52 12 C52 20,68 20,68 12 C68 4,84 4,84 12 C84 20,100 20,100 12 C100 4,116 4,116 12 C116 20,132 20,132 12" fill="none" stroke="#A77A24" stroke-width="1.1"/>
+        <circle cx="4" cy="12" r="2" fill="#C69A42"/><circle cx="20" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="36" cy="12" r="2" fill="#C69A42"/><circle cx="52" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="68" cy="12" r="2" fill="#C69A42"/><circle cx="84" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="100" cy="12" r="2" fill="#C69A42"/><circle cx="116" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="132" cy="12" r="2" fill="#C69A42"/>
+      </svg>
     </div>
     <h2 class="section-title reveal reveal-delay-1">A few frames, before the many to come</h2>
     <p class="section-copy reveal reveal-delay-2">Photographs of Gopinath and Usha will appear here.</p>
     <div class="gallery reveal reveal-delay-3">
-      <div class="g-item a"><span>Photograph</span></div>
-      <div class="g-item b"><span>Photograph</span></div>
-      <div class="g-item c"><span>Photograph</span></div>
-      <div class="g-item d"><span>Photograph</span></div>
-      <div class="g-item e"><span>Photograph</span></div>
+      <div class="g-item a"><img src="assets/photos/gallery-1.jpg" alt="Photograph 1 placeholder"><span class="corner tl"></span><span class="corner br"></span></div>
+      <div class="g-item b"><img src="assets/photos/gallery-2.jpg" alt="Photograph 2 placeholder"><span class="corner tl"></span><span class="corner br"></span></div>
+      <div class="g-item c"><img src="assets/photos/gallery-3.jpg" alt="Photograph 3 placeholder"><span class="corner tl"></span><span class="corner br"></span></div>
+      <div class="g-item d"><img src="assets/photos/gallery-4.jpg" alt="Photograph 4 placeholder"><span class="corner tl"></span><span class="corner br"></span></div>
+      <div class="g-item e"><img src="assets/photos/gallery-5.jpg" alt="Photograph 5 placeholder"><span class="corner tl"></span><span class="corner br"></span></div>
     </div>
   </section>
 
@@ -849,6 +1010,14 @@
   <section class="section sec-countdown">
     <div class="section-label reveal">
       <div class="eyebrow">04 — Countdown</div>
+      <svg class="kolam-divider reveal" viewBox="0 0 140 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="gold-line-draw" d="M4 12 C4 4,20 4,20 12 C20 20,36 20,36 12 C36 4,52 4,52 12 C52 20,68 20,68 12 C68 4,84 4,84 12 C84 20,100 20,100 12 C100 4,116 4,116 12 C116 20,132 20,132 12" fill="none" stroke="#A77A24" stroke-width="1.1"/>
+        <circle cx="4" cy="12" r="2" fill="#C69A42"/><circle cx="20" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="36" cy="12" r="2" fill="#C69A42"/><circle cx="52" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="68" cy="12" r="2" fill="#C69A42"/><circle cx="84" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="100" cy="12" r="2" fill="#C69A42"/><circle cx="116" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="132" cy="12" r="2" fill="#C69A42"/>
+      </svg>
     </div>
     <h2 class="section-title reveal reveal-delay-1">Counting down to our celebration</h2>
     <div class="countdown-grid reveal reveal-delay-2" id="countdown">
@@ -863,8 +1032,24 @@
   <section class="section sec-closing">
     <div class="section-label reveal">
       <div class="eyebrow">05 — Closing Invitation</div>
+      <svg class="kolam-divider reveal" viewBox="0 0 140 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="gold-line-draw" d="M4 12 C4 4,20 4,20 12 C20 20,36 20,36 12 C36 4,52 4,52 12 C52 20,68 20,68 12 C68 4,84 4,84 12 C84 20,100 20,100 12 C100 4,116 4,116 12 C116 20,132 20,132 12" fill="none" stroke="#A77A24" stroke-width="1.1"/>
+        <circle cx="4" cy="12" r="2" fill="#C69A42"/><circle cx="20" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="36" cy="12" r="2" fill="#C69A42"/><circle cx="52" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="68" cy="12" r="2" fill="#C69A42"/><circle cx="84" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="100" cy="12" r="2" fill="#C69A42"/><circle cx="116" cy="12" r="2" fill="#C69A42"/>
+        <circle cx="132" cy="12" r="2" fill="#C69A42"/>
+      </svg>
     </div>
     <div class="closing-frame reveal reveal-delay-1">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <svg class="feather-icon" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 88 C30 60 20 50 20 30 C20 14 30 4 30 4 C30 4 40 14 40 30 C40 50 30 60 30 88 Z" fill="none" stroke="#C69A42" stroke-width="1.2"/>
+        <ellipse cx="30" cy="22" rx="9" ry="13" fill="none" stroke="#E4C888" stroke-width="1"/>
+        <circle cx="30" cy="22" r="4" fill="#A77A24" opacity=".5"/>
+        <path d="M30 34 L20 44 M30 34 L40 44 M30 46 L18 54 M30 46 L42 54 M30 58 L20 66 M30 58 L40 66" stroke="#C69A42" stroke-width=".8" opacity=".6"/>
+      </svg>
       <div class="msg1">We can't wait to celebrate with you</div>
       <p class="msg2">Your presence and blessings will make our celebration complete.</p>
     </div>
@@ -907,6 +1092,28 @@
       });
     }, {threshold:.2, rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){ io.observe(el); });
+  }
+
+  // ---- background music ----
+  var musicBtn = document.getElementById('musicToggle');
+  var bgMusic = document.getElementById('bgMusic');
+  if(musicBtn && bgMusic){
+    bgMusic.volume = 0.55;
+    musicBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(bgMusic.paused){
+        bgMusic.play().then(function(){
+          musicBtn.classList.add('playing');
+          musicBtn.setAttribute('aria-pressed','true');
+          musicBtn.setAttribute('aria-label','Pause background music');
+        }).catch(function(){ /* autoplay/playback blocked; leave button in paused state */ });
+      }else{
+        bgMusic.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.setAttribute('aria-pressed','false');
+        musicBtn.setAttribute('aria-label','Play background music');
+      }
+    });
   }
 
   // ---- golden curtain / stage reveal ----
