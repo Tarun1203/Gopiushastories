@@ -18,11 +18,16 @@ html {
 
 body {
   min-height: 100dvh;
-  line-height: 1.6;
+  overflow-x: hidden;
+  color: var(--ink);
+  background: var(--ivory);
   font-family: var(--font-body);
   font-size: var(--text-base);
-  color: var(--color-text);
-  background: var(--color-bg);
+  line-height: 1.65;
+}
+
+body.is-locked {
+  overflow: hidden;
 }
 
 img,
@@ -34,8 +39,8 @@ svg {
 
 button,
 input {
-  font: inherit;
   color: inherit;
+  font: inherit;
 }
 
 button {
@@ -51,8 +56,8 @@ a {
 h1,
 h2,
 h3 {
+  line-height: 1.05;
   text-wrap: balance;
-  line-height: 1.1;
 }
 
 p {
@@ -60,13 +65,13 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
 ::selection {
-  color: var(--color-cream);
-  background: var(--color-green);
+  color: var(--ivory);
+  background: var(--green);
 }
 
 @media (prefers-reduced-motion: reduce) {
