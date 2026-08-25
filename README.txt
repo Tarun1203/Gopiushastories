@@ -17,5 +17,9 @@ assets/groom-family-02.webp
 assets/family-together-01.webp
 assets/engagement-music.mp3
 
-The package includes a royalty-free instrumental placeholder music file so the music control works immediately.
-Music starts only after a user tap/click to comply with normal browser autoplay restrictions.
+Opening:
+- Intro now begins opening automatically after about 1.2 seconds.
+- The transition completes much faster than the previous version.
+- The page attempts to autoplay music immediately.
+- If the browser blocks audible autoplay, the first click/tap/key press starts the music automatically.
+- Music loops while the invitation is open.
