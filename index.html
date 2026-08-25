@@ -1,48 +1,79 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="The engagement celebration of Gopinath S and Usha S, 13 September 2026." />
+
+    <meta
+      name="description"
+      content="The engagement celebration of Gopinath S and Usha S, 13 September 2026."
+    />
     <meta name="theme-color" content="#173f2d" />
-    <meta property="og:title" content="Gopinath & Usha | Engagement Invitation" />
-    <meta property="og:description" content="Join us on Sunday, 13 September 2026 at 10:30 AM, Kadamba, Vijayanagar." />
-    <title>Gopinath & Usha | Engagement Invitation</title>
+
+    <meta property="og:title" content="Gopinath &amp; Usha | Engagement Invitation" />
+    <meta
+      property="og:description"
+      content="Join us on Sunday, 13 September 2026 at 10:30 AM, Kadamba, Vijayanagar."
+    />
+
+    <title>Gopinath &amp; Usha | Engagement Invitation</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600&family=Tiro+Tamil:ital@0;1&display=swap"
       rel="stylesheet"
     />
+
     <link rel="stylesheet" href="./base.css" />
     <link rel="stylesheet" href="./style.css" />
+
     <script src="./app.js" defer></script>
   </head>
+
   <body class="is-locked">
     <a class="skip-link" href="#main">Skip to invitation</a>
 
+    <!-- Opening invitation envelope -->
     <section class="opening" data-opening aria-label="Open engagement invitation">
       <div class="opening-pattern" aria-hidden="true"></div>
-      <button class="envelope-button" type="button" data-open-invitation aria-label="Open Gopinath and Usha's invitation">
+
+      <button
+        class="envelope-button"
+        type="button"
+        data-open-invitation
+        aria-label="Open Gopinath and Usha's engagement invitation"
+      >
         <span class="envelope">
           <span class="envelope-back"></span>
+
           <span class="envelope-letter">
             <small>Together with their families</small>
             <strong>Gopinath <i>&amp;</i> Usha</strong>
             <small>13 · 09 · 2026</small>
           </span>
+
           <span class="envelope-front">
-            <span class="envelope-title"><strong>G &amp; U</strong><small>An Invitation to Celebrate</small></span>
+            <span class="envelope-title">
+              <strong>G &amp; U</strong>
+              <small>An Invitation to Celebrate</small>
+            </span>
           </span>
+
           <span class="envelope-flap"></span>
+
           <span class="seal">
             <svg viewBox="0 0 64 64" aria-hidden="true">
               <circle cx="32" cy="32" r="25" />
-              <path d="M31 21c-2-2-4-3-7-3-6 0-10 5-10 13s4 14 11 14c3 0 6-1 8-3v-9h-8M36 19v16c0 7 3 10 7 10s7-3 7-10V19" />
+              <path
+                d="M31 21c-2-2-4-3-7-3-6 0-10 5-10 13s4 14 11 14c3 0 6-1 8-3v-9h-8M36 19v16c0 7 3 10 7 10s7-3 7-10V19"
+              />
             </svg>
           </span>
         </span>
       </button>
+
       <div class="opening-copy" aria-hidden="true">
         <p>A celebration awaits</p>
         <span class="open-hint">Tap the envelope to open</span>
@@ -51,38 +82,71 @@
 
     <div class="petals" data-petals aria-hidden="true"></div>
 
+    <!-- Fixed navigation header -->
     <header class="site-header" data-header>
       <a class="brand" href="#home" aria-label="Gopinath and Usha, home">
         <svg viewBox="0 0 64 64" role="img" aria-label="G and U monogram">
           <circle cx="32" cy="32" r="27" />
-          <path d="M31 21c-2-2-4-3-7-3-6 0-10 5-10 13s4 14 11 14c3 0 6-1 8-3v-9h-8M36 19v16c0 7 3 10 7 10s7-3 7-10V19" />
+          <path
+            d="M31 21c-2-2-4-3-7-3-6 0-10 5-10 13s4 14 11 14c3 0 6-1 8-3v-9h-8M36 19v16c0 7 3 10 7 10s7-3 7-10V19"
+          />
         </svg>
+
         <span>Gopinath &amp; Usha</span>
       </a>
+
       <nav aria-label="Invitation navigation">
         <a href="#beginning">Beginning</a>
         <a href="#celebration">Celebration</a>
         <a href="#moments">Moments</a>
       </nav>
+
       <div class="header-actions">
-        <button class="round-button" type="button" data-music aria-label="Play original copyright-free ceremonial ambience">
+        <!-- Music control -->
+        <button
+          class="round-button"
+          type="button"
+          data-music
+          aria-label="Play background music"
+          aria-pressed="false"
+        >
           <svg class="music-on" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 18V6l10-2v12M9 9l10-2" /><circle cx="6" cy="18" r="3" /><circle cx="16" cy="16" r="3" />
+            <path d="M9 18V6l10-2v12M9 9l10-2" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="16" cy="16" r="3" />
           </svg>
+
           <svg class="music-off" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 18V6l10-2v8M9 9l10-2M4 4l16 16" /><circle cx="6" cy="18" r="3" />
+            <path d="M9 18V6l10-2v8M9 9l10-2M4 4l16 16" />
+            <circle cx="6" cy="18" r="3" />
           </svg>
         </button>
-        <button class="round-button" type="button" data-theme-toggle aria-label="Switch color theme">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" /></svg>
+
+        <!-- Theme control -->
+        <button
+          class="round-button"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch color theme"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" />
+          </svg>
         </button>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero split-hero" id="home" aria-labelledby="hero-title" tabindex="-1">
+      <!-- Hero -->
+      <section
+        class="hero split-hero"
+        id="home"
+        aria-labelledby="hero-title"
+        tabindex="-1"
+      >
         <div class="hero-image" aria-hidden="true"></div>
         <div class="hero-shade" aria-hidden="true"></div>
+
         <div class="split-stage">
           <article class="hero-portrait hero-bride" aria-label="Bride portrait placeholder">
             <div class="hero-photo-mask">
@@ -94,12 +158,17 @@
 
           <div class="hero-content">
             <p class="overline">Together with their families</p>
+
             <h1 id="hero-title">
               <span>Gopinath</span>
               <i>&amp;</i>
               <span>Usha</span>
             </h1>
-            <p class="hero-intro">joyfully invite you to celebrate their engagement</p>
+
+            <p class="hero-intro">
+              joyfully invite you to celebrate their engagement
+            </p>
+
             <div class="hero-event-line">
               <span>13 September 2026</span>
               <i></i>
@@ -107,6 +176,7 @@
               <i></i>
               <span>Kadamba, Vijayanagar</span>
             </div>
+
             <a class="hero-cta" href="#beginning">Enter the celebration</a>
           </div>
 
@@ -118,39 +188,79 @@
             </div>
           </article>
         </div>
-        <div class="scroll-indicator" aria-hidden="true"><span></span>Scroll</div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          <span></span>
+          Scroll
+        </div>
       </section>
 
-      <section class="blessing reveal" id="beginning" aria-labelledby="beginning-title">
+      <!-- Beginning -->
+      <section
+        class="blessing reveal"
+        id="beginning"
+        aria-labelledby="beginning-title"
+      >
         <div class="kolam" aria-hidden="true">
           <svg viewBox="0 0 220 220">
-            <path d="M110 18c0 46-46 46-46 92s46 46 46 92M110 18c0 46 46 46 46 92s-46 46-46 92M18 110c46 0 46-46 92-46s46 46 92 46M18 110c46 0 46 46 92 46s46-46 92-46" />
-            <circle cx="110" cy="110" r="14" /><circle cx="110" cy="110" r="72" />
+            <path
+              d="M110 18c0 46-46 46-46 92s46 46 46 92M110 18c0 46 46 46 46 92s-46 46-46 92M18 110c46 0 46-46 92-46s46 46 92 46M18 110c46 0 46 46 92 46s46-46 92-46"
+            />
+            <circle cx="110" cy="110" r="14" />
+            <circle cx="110" cy="110" r="72" />
           </svg>
         </div>
+
         <div class="blessing-copy">
           <p class="overline">01 · A beautiful beginning</p>
+
           <h2 id="beginning-title">Two hearts,<br />one promise</h2>
+
           <p>
-            With grateful hearts and the blessings of our families, we begin a joyful new chapter. Your presence
-            will make this treasured moment complete.
+            With grateful hearts and the blessings of our families, we begin a
+            joyful new chapter. Your presence will make this treasured moment
+            complete.
           </p>
-          <div class="signature" aria-label="Gopinath and Usha">G <i>&amp;</i> U</div>
+
+          <div class="signature" aria-label="Gopinath and Usha">
+            G <i>&amp;</i> U
+          </div>
         </div>
       </section>
 
-      <section class="celebration-section reveal" id="celebration" aria-labelledby="celebration-title">
+      <!-- Celebration -->
+      <section
+        class="celebration-section reveal"
+        id="celebration"
+        aria-labelledby="celebration-title"
+      >
         <div class="celebration-copy">
           <p class="overline light">02 · The celebration</p>
           <h2 id="celebration-title">A day to remember</h2>
-          <p>Join us as two families come together to bless a promise for a lifetime.</p>
+          <p>
+            Join us as two families come together to bless a promise for a
+            lifetime.
+          </p>
         </div>
+
         <div class="premium-date-card">
-          <div class="date-main"><strong>13</strong><span>September<br />2026</span></div>
-          <div class="date-detail">
-            <p><span>Time</span><strong>10:30 AM</strong></p>
-            <p><span>Venue</span><strong>Kadamba, Vijayanagar</strong></p>
+          <div class="date-main">
+            <strong>13</strong>
+            <span>September<br />2026</span>
           </div>
+
+          <div class="date-detail">
+            <p>
+              <span>Time</span>
+              <strong>10:30 AM</strong>
+            </p>
+
+            <p>
+              <span>Venue</span>
+              <strong>Kadamba, Vijayanagar</strong>
+            </p>
+          </div>
+
           <div class="date-actions">
             <a
               href="https://www.google.com/maps/search/?api=1&amp;query=Kadamba%20Vijayanagar"
@@ -159,6 +269,7 @@
             >
               Open in Maps <span>↗</span>
             </a>
+
             <a
               href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Gopinath%20%26%20Usha%20Engagement&amp;dates=20260913T050000Z/20260913T070000Z&amp;location=Kadamba%2C%20Vijayanagar&amp;details=Join%20us%20for%20the%20engagement%20celebration%20of%20Gopinath%20S%20and%20Usha%20S."
               target="_blank"
@@ -170,19 +281,39 @@
         </div>
       </section>
 
+      <!-- Moments -->
       <section class="moments reveal" id="moments" aria-labelledby="moments-title">
         <div class="moments-heading">
           <p class="overline">03 · Our moments</p>
           <h2 id="moments-title">A story in frames</h2>
-          <p>Photographs will be placed here when shared, preserving this editorial composition.</p>
+
+          <p>
+            Photographs will be placed here when shared, preserving this
+            editorial composition.
+          </p>
         </div>
+
         <div class="moment-grid">
-          <article class="moment moment-tall"><span>U</span><small>Bride portrait</small></article>
-          <article class="moment moment-wide"><span>G <i>&amp;</i> U</span><small>Together</small></article>
-          <article class="moment moment-square"><span>G</span><small>Groom portrait</small></article>
+          <article class="moment moment-tall">
+            <span>U</span>
+            <small>Bride portrait</small>
+          </article>
+
+          <article class="moment moment-wide">
+            <span>G <i>&amp;</i> U</span>
+            <small>Together</small>
+          </article>
+
+          <article class="moment moment-square">
+            <span>G</span>
+            <small>Groom portrait</small>
+          </article>
+
           <article class="moment moment-detail">
             <svg viewBox="0 0 120 120" aria-hidden="true">
-              <path d="M60 12c0 28-28 28-28 48s28 20 28 48M60 12c0 28 28 28 28 48s-28 20-28 48" />
+              <path
+                d="M60 12c0 28-28 28-28 48s28 20 28 48M60 12c0 28 28 28 28 48s-28 20-28 48"
+              />
               <circle cx="60" cy="60" r="13" />
             </svg>
             <small>Details &amp; memories</small>
@@ -190,376 +321,94 @@
         </div>
       </section>
 
+      <!-- Countdown -->
       <section class="countdown-section reveal" aria-labelledby="countdown-title">
         <div class="countdown-copy">
           <p class="overline light">04 · Countdown</p>
           <h2 id="countdown-title">Counting down to our celebration</h2>
         </div>
+
         <div class="countdown" data-countdown aria-live="polite">
-          <div><strong data-days>--</strong><span>Days</span></div>
-          <div><strong data-hours>--</strong><span>Hours</span></div>
-          <div><strong data-minutes>--</strong><span>Minutes</span></div>
-          <div><strong data-seconds>--</strong><span>Seconds</span></div>
+          <div>
+            <strong data-days>--</strong>
+            <span>Days</span>
+          </div>
+
+          <div>
+            <strong data-hours>--</strong>
+            <span>Hours</span>
+          </div>
+
+          <div>
+            <strong data-minutes>--</strong>
+            <span>Minutes</span>
+          </div>
+
+          <div>
+            <strong data-seconds>--</strong>
+            <span>Seconds</span>
+          </div>
         </div>
       </section>
 
+      <!-- Closing -->
       <section class="closing reveal" aria-labelledby="closing-title">
-        <div class="ornamental-frame" aria-hidden="true"><span></span><i></i><span></span></div>
+        <div class="ornamental-frame" aria-hidden="true">
+          <span></span>
+          <i></i>
+          <span></span>
+        </div>
+
         <div class="closing-content">
           <svg class="lamp" viewBox="0 0 100 150" aria-hidden="true">
-            <path d="M50 18c-8 12-8 22 0 30 8-8 8-18 0-30ZM28 54h44l-8 18H36l-8-18ZM45 72h10v49H45zM31 126h38l8 10H23l8-10Z" />
+            <path
+              d="M50 18c-8 12-8 22 0 30 8-8 8-18 0-30ZM28 54h44l-8 18H36l-8-18ZM45 72h10v49H45zM31 126h38l8 10H23l8-10Z"
+            />
             <ellipse cx="50" cy="54" rx="31" ry="7" />
           </svg>
+
           <p class="overline light">05 · With love and gratitude</p>
+
           <h2 id="closing-title">We can’t wait to celebrate with you</h2>
-          <p>Your presence and blessings will make our celebration complete.</p>
+
+          <p>
+            Your presence and blessings will make our celebration complete.
+          </p>
+
           <button class="share-button" type="button" data-share>
-            Share this invitation
+            <span>Share this invitation</span>
+
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" />
+              <circle cx="18" cy="5" r="2.5" />
+              <circle cx="6" cy="12" r="2.5" />
+              <circle cx="18" cy="19" r="2.5" />
               <path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5" />
             </svg>
           </button>
+
           <p class="share-status" data-share-status role="status"></p>
         </div>
+
         <div class="final-signature">
           <p>Gopinath S <i>&amp;</i> Usha S</p>
           <span>13 · 09 · 2026</span>
+
           <svg viewBox="0 0 64 64" aria-label="G and U monogram">
             <circle cx="32" cy="32" r="27" />
-            <path d="M31 21c-2-2-4-3-7-3-6 0-10 5-10 13s4 14 11 14c3 0 6-1 8-3v-9h-8M36 19v16c0 7 3 10 7 10s7-3 7-10V19" />
+            <path
+              d="M31 21c-2-2-4-3-7-3-6 0-10 5-10 13s4 14 11 14c3 0 6-1 8-3v-9h-8M36 19v16c0 7 3 10 7 10s7-3 7-10V19"
+            />
           </svg>
         </div>
       </section>
     </main>
-     <audio data-bg-audio src="./assets/music.mp3" loop preload="none"></audio>
-  <script data-pplx-inline-edit>
-(function () {
-  if (window === window.top) return;
 
-  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
-  const MAX_FONT_BYTES = 500 * 1024;
-  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
-  let scrollForwarding = false;
-  let scrollRaf = 0;
-  let trustedTopOrigin = null;
-
-  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
-  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
-  // across multiple labels.
-  function matchesAllowedOrigin(origin) {
-    if (!origin) return false;
-    for (const entry of allowedParentOrigins) {
-      if (!entry.includes("*")) {
-        if (entry === origin) return true;
-        continue;
-      }
-      const pattern = new RegExp(
-        "^" +
-          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
-          "$",
-      );
-      if (pattern.test(origin)) return true;
-    }
-    return false;
-  }
-
-  // Trust decision: when the sender is same-origin-visible (event.origin is a
-  // real origin like https://www.perplexity.ai) we trust event.origin directly.
-  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
-  // broker's stamped `parentOrigin` to identify the top window. The fallback
-  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
-  // on the response path (see postToTrustedTop) to ensure replies can't be
-  // delivered to anyone but the actual top window of that claimed origin.
-  function getTrustedParentOrigin(event) {
-    const forwardedParentOrigin =
-      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
-    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
-    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
-  }
-
-  // All responses go to window.top with targetOrigin = the allowlisted origin.
-  // An attacker that iframes us inside their own null-origin broker can claim
-  // any parentOrigin they like, but the browser will drop the reply whenever
-  // the real top's origin doesn't match — so the screenshot never leaves.
-  function postToTrustedTop(message) {
-    if (!trustedTopOrigin) return;
-    try {
-      window.top.postMessage(message, trustedTopOrigin);
-    } catch (_error) {}
-  }
-
-  function inlineAll(original, clone) {
-    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
-
-    try {
-      const computedStyle = getComputedStyle(original);
-      // cssText on a computed style is the serialized declaration in modern
-      // Chromium/Safari — a single read beats enumerating ~400 longhand
-      // properties. Firefox returns "" here, so we fall back on empty.
-      const serialized = computedStyle.cssText;
-      if (serialized) {
-        clone.style.cssText = serialized;
-      } else {
-        const parts = new Array(computedStyle.length);
-        for (let index = 0; index < computedStyle.length; index += 1) {
-          const property = computedStyle[index];
-          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
-        }
-        clone.style.cssText = parts.join("");
-      }
-    } catch (_error) {}
-
-    const originalChildren = original.children;
-    const clonedChildren = clone.children;
-    for (
-      let index = 0;
-      index < originalChildren.length && index < clonedChildren.length;
-      index += 1
-    ) {
-      inlineAll(originalChildren[index], clonedChildren[index]);
-    }
-  }
-
-  function extractFontUrl(srcValue) {
-    const matches = [
-      ...srcValue.matchAll(
-        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
-      ),
-    ];
-    if (matches.length === 0) return null;
-    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
-    if (woff2) return woff2[1];
-    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
-    if (woff) return woff[1];
-    return matches[0][1];
-  }
-
-  // Cache resolved font URL -> data URI across captures. Fonts on a page
-  // essentially never change, and a batch run emits multiple captures back to
-  // back — without this we'd refetch + re-base64 every time.
-  const fontDataUriCache = new Map();
-  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
-
-  async function fetchAsDataUri(url) {
-    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
-    let dataUri = null;
-    try {
-      const response = await fetch(url, { mode: "cors", credentials: "omit" });
-      if (response.ok) {
-        const blob = await response.blob();
-        if (blob.size <= MAX_FONT_BYTES) {
-          dataUri = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onloadend = () =>
-              resolve(typeof reader.result === "string" ? reader.result : null);
-            reader.onerror = () => resolve(null);
-            reader.readAsDataURL(blob);
-          });
-        }
-      }
-    } catch (_error) {
-      dataUri = null;
-    }
-    fontDataUriCache.set(url, dataUri);
-    return dataUri;
-  }
-
-  function collectFontFaceRuleTexts() {
-    const rules = [];
-    for (const sheet of document.styleSheets) {
-      let cssRules;
-      try {
-        cssRules = sheet.cssRules;
-      } catch (_error) {
-        continue;
-      }
-      if (!cssRules) continue;
-      for (const rule of cssRules) {
-        const cssText = rule.cssText || "";
-        if (cssText.startsWith("@font-face")) rules.push(cssText);
-      }
-    }
-    return rules;
-  }
-
-  async function buildInlinedFontCss() {
-    const ruleTexts = collectFontFaceRuleTexts();
-    if (ruleTexts.length === 0) return null;
-
-    const resolved = ruleTexts.map((cssText) => {
-      if (!SRC_DECLARATION_RE.test(cssText)) return null;
-      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
-      if (!srcMatch) return null;
-      const url = extractFontUrl(srcMatch[1]);
-      if (!url) return null;
-      try {
-        return { cssText, url: new URL(url, document.baseURI).href };
-      } catch (_error) {
-        return null;
-      }
-    });
-
-    const dataUris = await Promise.all(
-      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
-    );
-
-    const inlined = [];
-    let totalBytes = 0;
-    for (let index = 0; index < resolved.length; index += 1) {
-      const entry = resolved[index];
-      const dataUri = dataUris[index];
-      if (!entry || !dataUri) continue;
-      const approxBytes = dataUri.length * 0.75;
-      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
-      totalBytes += approxBytes;
-      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
-    }
-    return inlined.length > 0 ? inlined.join("\n") : null;
-  }
-
-  function stripExternal(clone) {
-    const images = clone.querySelectorAll("img");
-    for (let index = 0; index < images.length; index += 1) {
-      const src = images[index].getAttribute("src");
-      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
-    }
-
-    const elements = clone.querySelectorAll("*");
-    for (let index = 0; index < elements.length; index += 1) {
-      const style = elements[index].style.cssText;
-      if (style && style.includes("url(")) {
-        elements[index].style.cssText = style.replace(
-          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
-          "none",
-        );
-      }
-    }
-  }
-
-  function emitScroll() {
-    scrollRaf = 0;
-    if (!scrollForwarding) return;
-    postToTrustedTop({
-      type: "INLINE_EDIT_SCROLL",
-      scrollX: window.scrollX,
-      scrollY: window.scrollY,
-    });
-  }
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!scrollForwarding || scrollRaf) return;
-      scrollRaf = requestAnimationFrame(emitScroll);
-    },
-    { passive: true, capture: true },
-  );
-
-  async function handleCaptureRequest(event) {
-    const requestId = event.data.requestId;
-    const scrollX = window.scrollX;
-    const scrollY = window.scrollY;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    function postResult(dataUrl) {
-      postToTrustedTop({
-        type: "INLINE_EDIT_SCREENSHOT_RESULT",
-        requestId,
-        dataUrl,
-        scrollX,
-        scrollY,
-      });
-    }
-
-    try {
-      // Wait for any pending web fonts to resolve so both inline metrics and
-      // the @font-face inlining below see the same loaded faces.
-      if (document.fonts && document.fonts.ready) {
-        try {
-          await document.fonts.ready;
-        } catch (_error) {}
-      }
-
-      const clone = document.documentElement.cloneNode(true);
-      inlineAll(document.documentElement, clone);
-
-      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
-      for (let index = 0; index < removedNodes.length; index += 1) {
-        removedNodes[index].remove();
-      }
-
-      stripExternal(clone);
-
-      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
-      // can resolve them — external font URLs aren't fetched during
-      // foreignObject rendering, which would otherwise force a fallback face
-      // and change text metrics.
-      const inlinedFontCss = await buildInlinedFontCss();
-      if (inlinedFontCss) {
-        const styleEl = document.createElement("style");
-        styleEl.textContent = inlinedFontCss;
-        const head = clone.querySelector("head");
-        if (head) head.appendChild(styleEl);
-        else clone.insertBefore(styleEl, clone.firstChild);
-      }
-
-      const html = new XMLSerializer().serializeToString(clone);
-      const svg =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
-        '<foreignObject width="100%" height="100%">' +
-        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
-        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
-        html +
-        "</div></div></foreignObject></svg>";
-      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-      const image = new Image();
-      image.onload = function () {
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext("2d").drawImage(image, 0, 0);
-        postResult(canvas.toDataURL("image/png"));
-      };
-      image.onerror = function () {
-        postResult(null);
-      };
-      image.src = svgUrl;
-    } catch (_error) {
-      postResult(null);
-    }
-  }
-
-  window.addEventListener("message", function (event) {
-    if (!event.data) return;
-    // Only accept messages from the direct parent frame. Blocks sibling /
-    // unrelated-window postMessage senders that could otherwise reach us.
-    if (event.source !== window.parent) return;
-
-    const trustedParentOrigin = getTrustedParentOrigin(event);
-    if (!trustedParentOrigin) return;
-    trustedTopOrigin = trustedParentOrigin;
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
-      scrollForwarding = true;
-      emitScroll();
-      return;
-    }
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
-      scrollForwarding = false;
-      if (scrollRaf) cancelAnimationFrame(scrollRaf);
-      scrollRaf = 0;
-      return;
-    }
-
-    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
-
-    handleCaptureRequest(event);
-  });
-})();
-
-
-</script></body>
+    <!-- Background music source -->
+    <!-- Upload your music file as: assets/music.mp3 -->
+    <audio data-bg-audio loop preload="metadata">
+      <source src="./assets/music.mp3" type="audio/mpeg" />
+      <source src="./assets/music.ogg" type="audio/ogg" />
+      Your browser does not support background audio.
+    </audio>
+  </body>
 </html>
